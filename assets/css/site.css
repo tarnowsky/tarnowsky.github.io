@@ -1,0 +1,594 @@
+@layer reset, tokens, base, layout, components, print;
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("/assets/fonts/archivo-latin-ext-wdth-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("/assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Pages cross-fade into each other (language switch, CV) where the browser supports it. */
+@view-transition {
+  navigation: auto;
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  img,
+  picture,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    --bg: light-dark(oklch(0.99 0.002 250), oklch(0.165 0.006 255));
+    --surface: light-dark(oklch(0.96 0.004 250), oklch(0.21 0.008 255));
+    --ink: light-dark(oklch(0.21 0.01 255), oklch(0.93 0.004 250));
+    --muted: light-dark(oklch(0.47 0.012 255), oklch(0.69 0.01 250));
+    --rule: light-dark(oklch(0.89 0.005 250), oklch(0.29 0.01 255));
+
+    --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --small: 0.875rem;
+    --gutter: clamp(1.25rem, 5vw, 2.5rem);
+    --column: 46rem;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 100%;
+    line-height: 1.6;
+    scrollbar-color: var(--rule) transparent;
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    caret-color: var(--ink);
+    accent-color: var(--ink);
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  /* Hierarchy comes from weight and colour; every heading is set at text size. */
+  h1,
+  h2,
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
+    text-underline-offset: 0.2em;
+    transition: color 160ms var(--ease), text-decoration-color 160ms var(--ease);
+
+    &:hover {
+      color: var(--ink);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: var(--gutter);
+    top: -4rem;
+    z-index: 20;
+    padding: 0.5rem 0.75rem;
+    background: var(--ink);
+    color: var(--bg);
+    text-decoration: none;
+
+    &:focus {
+      top: 0.75rem;
+    }
+  }
+}
+
+@layer layout {
+  .wrap {
+    width: min(100% - 2 * var(--gutter), var(--column));
+    margin-inline: auto;
+  }
+
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-top: clamp(2.5rem, 8vw, 5rem);
+    view-transition-name: site-header;
+  }
+
+  main {
+    padding-bottom: clamp(4rem, 10vw, 6rem);
+  }
+
+  .section {
+    margin-top: clamp(3.5rem, 8vw, 5rem);
+
+    & > h2 {
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  .site-footer {
+    padding-block: 1.5rem 3rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: var(--small);
+  }
+}
+
+@layer components {
+  .who {
+    & .brand {
+      display: block;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    & .role {
+      color: var(--muted);
+    }
+
+    & .brand,
+    & .role {
+      line-height: 1.35;
+    }
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.25rem;
+    color: var(--muted);
+
+    & a {
+      text-decoration-color: transparent;
+    }
+
+    & a:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  .lang {
+    display: flex;
+    gap: 0.5rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--rule);
+
+    & a[aria-current] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+  }
+
+  /* Current work and studies, each as a label over one line. */
+  .facts {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 7vw, 4rem);
+
+    & dt {
+      color: var(--muted);
+    }
+  }
+
+  .ext {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+
+    & svg {
+      width: 0.6rem;
+      height: 0.6rem;
+      flex: none;
+      transition: translate 200ms var(--ease);
+    }
+
+    &:hover svg {
+      translate: 1px -1px;
+    }
+  }
+
+  /* Plain lists: projects, experience, education, skills. */
+  .entries {
+    display: grid;
+    margin-block: -0.625rem;
+
+    /* Each entry is padded out into the gutter so a hover background has room around the text. */
+    & > li {
+      position: relative;
+      margin-inline: -0.75rem;
+      padding: 0.625rem 0.75rem;
+      border-radius: 0.5rem;
+      transition: background-color 160ms var(--ease);
+    }
+
+    /* A linked entry is clickable as a whole: the link's hit area covers the block. */
+    & > li .ext::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+
+    & > li:has(.ext):hover,
+    & > li:has(.ext:focus-visible) {
+      background: var(--surface);
+    }
+
+    /* Descriptions stop well short of the status column on the right. */
+    & p {
+      max-width: 32rem;
+      color: var(--muted);
+    }
+
+    & .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.75rem;
+    }
+  }
+
+  /* Project status at the right edge: the year it was finished, or "in progress", then an icon. */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    color: var(--muted);
+    font-size: var(--small);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    & svg {
+      width: 0.625rem;
+      height: 0.625rem;
+      flex: none;
+      color: var(--tone);
+    }
+
+    &[data-status="done"] {
+      --tone: light-dark(oklch(0.6 0.12 150), oklch(0.68 0.11 150));
+    }
+
+    &[data-status="wip"] {
+      --tone: light-dark(oklch(0.7 0.13 80), oklch(0.76 0.11 88));
+    }
+  }
+
+  .rows {
+    display: grid;
+    gap: 0.5rem;
+
+    & > li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0 1.5rem;
+    }
+
+    & .org,
+    & .when {
+      color: var(--muted);
+    }
+
+    & .when {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* On narrow screens the role text wraps and the years stay in the right column. */
+    & > li:not(:has(.roles)) {
+      flex-wrap: nowrap;
+    }
+
+    /* The right column holds years only; a role's months sit next to its name. */
+    & .roles > li {
+      justify-content: flex-start;
+      gap: 0 0.75rem;
+    }
+
+    & .roles .when {
+      font-size: var(--small);
+    }
+  }
+
+  /* An organisation name moves to the next line whole instead of breaking in the middle. */
+  .org {
+    display: inline-block;
+  }
+
+  /* Successive roles at one company, newest first, set under the company line. */
+  .roles {
+    display: grid;
+    gap: 0.25rem;
+    width: 100%;
+    margin-top: 0.375rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--rule);
+
+    & > li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0 1.5rem;
+    }
+  }
+
+  .rows > li:has(.roles) {
+    margin-bottom: 0.375rem;
+  }
+
+  .more {
+    margin-top: 1.25rem;
+  }
+
+  .cv-entries {
+    display: grid;
+    gap: 2rem;
+
+    & .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0 1.5rem;
+    }
+
+    & .org,
+    & .when {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    & .when {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    & p,
+    & ul {
+      margin-top: 0.5rem;
+      max-width: 40rem;
+    }
+
+    & .roles {
+      margin-bottom: 0.875rem;
+    }
+
+    & ul {
+      display: grid;
+      gap: 0.375rem;
+      padding-left: 1.1em;
+      list-style: square;
+    }
+
+    & ul ::marker {
+      color: var(--muted);
+      font-size: 0.75em;
+    }
+  }
+
+  .skills {
+    display: grid;
+    gap: 0.75rem;
+
+    & dt {
+      color: var(--muted);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .skills > div {
+      display: grid;
+      grid-template-columns: 12rem 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  .cv-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-top: clamp(2.5rem, 7vw, 4rem);
+
+    & p {
+      max-width: 38rem;
+    }
+  }
+
+  .text-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    transition: color 160ms var(--ease);
+
+    &:hover {
+      color: var(--ink);
+    }
+  }
+}
+
+@media (max-width: 40rem) {
+  .site-nav {
+    width: 100%;
+  }
+
+  .lang {
+    margin-left: auto;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease);
+}
+
+.print-only {
+  display: none;
+}
+
+@layer print {
+  @media print {
+    :root {
+      color-scheme: light;
+      --bg: #fff;
+      --ink: #000;
+      --muted: #333;
+      --rule: #bbb;
+      --column: 100%;
+      --gutter: 0px;
+    }
+
+    @page {
+      margin: 16mm;
+    }
+
+    html {
+      font-size: 10.5pt;
+    }
+
+    .site-nav,
+    .site-footer,
+    .skip-link,
+    .text-button {
+      display: none;
+    }
+
+    .site-header {
+      padding-top: 0;
+    }
+
+    .section {
+      margin-top: 7mm;
+    }
+
+    .cv-entries > li {
+      break-inside: avoid;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .print-only {
+      display: block;
+    }
+  }
+}

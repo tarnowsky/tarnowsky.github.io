@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV, Michał Tarnowski</title>
+  <meta name="description" content="Michał Tarnowski, software engineer. Projects and CV.">
+  <link rel="canonical" href="https://tarnowsky.github.io/cv/">
+  <link rel="alternate" hreflang="en" href="https://tarnowsky.github.io/cv/">
+  <link rel="alternate" hreflang="pl" href="https://tarnowsky.github.io/pl/cv/">
+  <link rel="alternate" hreflang="x-default" href="https://tarnowsky.github.io/cv/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="speculationrules">
+    {"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <div class="who">
+      <div>
+        <a class="brand" href="/">Michał Tarnowski</a>
+        <p class="role">Software Engineer</p>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="https://github.com/tarnowsky" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/mtarnowski03/" rel="me">LinkedIn</a>
+      <a href="/cv/" aria-current="page">CV</a>
+      <span class="lang">
+        <a href="/cv/" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a>
+        <a href="/pl/cv/" lang="pl" hreflang="pl" aria-label="Polski">PL</a>
+      </span>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="cv-top">
+      <h1>CV</h1>
+      <button class="text-button" type="button" data-print hidden>Print or save as PDF</button>
+    </div>
+    <p class="print-only">github.com/tarnowsky · linkedin.com/in/mtarnowski03 · tarnowsky.github.io</p>
+
+    <section class="section" aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <ol class="cv-entries">
+          <li>
+            <div class="entry-head"><h3>Air Space Intelligence</h3><span class="when">June 2026 – now</span></div>
+            <ol class="roles">
+              <li><span>Junior Software Engineer, <span class="org">full-time</span></span><span class="when">September 2026 – now</span></li>
+              <li><span>Intern Software Engineer, <span class="org">part-time</span></span><span class="when">June – September 2026</span></li>
+            </ol>
+            <p>Software for air traffic flow management: map-based operational displays and schedule analysis tools.</p>
+            <ul>
+              <li>Features across the stack of a shared map application: flight route and vertical profile views, airport panels, user preferences, alert filters by user role.</li>
+              <li>Agentic development as the default way of working: Claude Code for implementation, code review and investigation, with custom skills for routine work (opening PRs, answering review comments, creating tickets, adding feature flags).</li>
+              <li>An LLM feature that creates flight filters from a plain-English description, tested on open and hosted models (Llama, Claude).</li>
+              <li>Email alert subscriptions end to end: storage, delivery, a notifications panel, and per-user send counts, released behind feature flags.</li>
+              <li>Schedule analysis backend in Python and Rust: matching flights across weekly schedule publications, capacity-aware retiming recommendations, checks on every data refresh.</li>
+              <li>Performance and reliability: cut network traffic for refreshing flight data by about 98%, removed a loop that kept re-downloading weather imagery, added loading metrics.</li>
+              <li>Post-deploy end-to-end tests for data correctness and automated QA scenarios.</li>
+            </ul>
+          </li>
+          <li>
+            <div class="entry-head"><h3>Full-Stack Developer, <span class="org">FoodieLabs</span></h3><span class="when">June 2025 – November 2026</span></div>
+            <ul>
+              <li>Built a new SaaS product from the ground up and contributed to the system architecture.</li>
+              <li>API integrations, authentication flows, and secure communication between services.</li>
+              <li>Architectural decisions, task assignment, and code review in a small team.</li>
+            </ul>
+          </li>
+          <li>
+            <div class="entry-head"><h3>Intern Software Engineer, <span class="org">Arista Networks</span></h3><span class="when">July – October 2025</span></div>
+            <ul>
+              <li>Maintained and developed software running on Arista products.</li>
+              <li>Disk encryption and security checks in Java 17.</li>
+              <li>Regular code reviews.</li>
+            </ul>
+          </li>
+          <li>
+            <div class="entry-head"><h3>Intern Software Engineer, <span class="org">Intel</span></h3><span class="when">October 2023 – July 2025</span></div>
+            <ul>
+              <li>Maintained the BIOS security system and wrote low-level scripts that support it.</li>
+              <li>Designed and implemented responses to new security threats, including challenges to existing encryption methods.</li>
+            </ul>
+          </li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <ol class="cv-entries">
+          <li>
+            <div class="entry-head"><h3>Master of Engineering, Machine Learning, <span class="org">Gdańsk University of Technology</span></h3><span class="when">February 2026 – now</span></div>
+            <p>High performance systems, machine learning, artificial intelligence methods, recommendation systems.</p>
+          </li>
+          <li>
+            <div class="entry-head"><h3>Student exchange, <span class="org">Università degli Studi di Milano</span></h3><span class="when">February – July 2025</span></div>
+            <p>Intelligent systems for industry, cloud computing. Grade A.</p>
+          </li>
+          <li>
+            <div class="entry-head"><h3>Bachelor of Engineering, Computer Science, <span class="org">Gdańsk University of Technology</span></h3><span class="when">October 2022 – February 2026</span></div>
+            <p>Thesis on software for audiometric testing, grade 5.0. GPA 4.78/5.0. Rector's Scholarship.</p>
+          </li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>TypeScript, Python, Java, C/C++, SQL, Bash</dd></div>
+        <div><dt>Web and backend</dt><dd>Node.js, Nest.js, SvelteKit, Astro, REST APIs, NGINX</dd></div>
+        <div><dt>Data and infrastructure</dt><dd>PostgreSQL, MongoDB, Docker, Linux, Cloudflare</dd></div>
+        <div><dt>Security</dt><dd>software security, encryption methods, authentication</dd></div>
+        <div><dt>AI</dt><dd>agentic development (Claude Code: skills, MCP), model integration (Claude, Gemini, GPT, Llama), AI-assisted code review</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, Bitbucket, Jira, CI/CD</dd></div>
+        <div><dt>Spoken languages</dt><dd>Polish (native), English (C1), German (A1)</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>© 2026 Michał Tarnowski</p>
+  </footer>
+
+  <script>
+    const printButton = document.querySelector("[data-print]");
+    printButton.hidden = false;
+    printButton.addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>
